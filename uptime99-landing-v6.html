@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b14" />
+  <title>UPTIME99 ($UPTIME) — Keep calm. Check ping.</title>
+  <meta name="description" content="UPTIME99 ($UPTIME) — a simple, transparent community memecoin on Solana built around server-room resilience." />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="UPTIME99 ($UPTIME) — Keep calm. Check ping." />
+  <meta property="og:description" content="Zero hidden taxes, transparent rules, and high-availability meme energy on Solana." />
+  <meta property="og:image" content="https://example.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="UPTIME99 ($UPTIME)" />
+  <meta name="twitter:description" content="Keep calm. Check ping. Community memecoin on Solana." />
+  <meta name="twitter:image" content="https://example.com/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: rgba(15, 23, 42, 0.78);
+      --surface-solid: #11192c;
+      --surface-hover: #18233d;
+      --border: rgba(56, 189, 248, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #06b6d4;
+      --cyan-bright: #22d3ee;
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --emerald: #10b981;
+      --gradient-accent: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #f59e0b 100%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(6, 182, 212, 0.22), transparent),
+        radial-gradient(circle at 88% 28%, rgba(245, 158, 11, 0.10), transparent 38%),
+        linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding-left: max(18px, env(safe-area-inset-left));
+      padding-right: max(18px, env(safe-area-inset-right));
+    }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 0;
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; font-size: 1rem; letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+      background: var(--cyan-bright);
+      box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(34, 211, 238, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 18px;
+      font-size: 0.9rem; color: var(--muted); font-weight: 500;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a { padding: 6px 2px; white-space: nowrap; }
+    .nav-links a:hover { color: var(--cyan-bright); }
+    a { color: inherit; text-decoration: none; }
+
+    /* Buttons (touch-friendly >= 46px height) */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 11px 18px; border-radius: 12px;
+      font-weight: 600; font-size: 0.94rem;
+      border: 1px solid var(--border-strong); background: var(--surface-solid); color: var(--text);
+      cursor: pointer; transition: all 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:hover { transform: translateY(-1px); background: var(--surface-hover); border-color: var(--cyan-bright); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+      color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 24px -6px rgba(6, 182, 212, 0.45);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 12px 28px -6px rgba(6, 182, 212, 0.65);
+    }
+
+    /* Hero */
+    .hero { padding: 48px 0 44px; }
+
+    .hero-grid {
+      display: grid; grid-template-columns: 1.2fr 0.95fr;
+      gap: 28px; align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(6, 182, 212, 0.1); border: 1px solid var(--border-strong);
+      color: var(--cyan-bright); font-size: 0.76rem;
+      font-family: 'JetBrains Mono', monospace; font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6.5vw, 3.8rem);
+      font-weight: 800; line-height: 1.08; letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .gradient-text {
+      background: var(--gradient-accent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead { color: var(--muted); font-size: clamp(0.98rem, 2.5vw, 1.08rem); max-width: 600px; margin-bottom: 24px; }
+
+    .ca-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: var(--surface); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong); border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 20px;
+      box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.7);
+    }
+
+    .ca-info { min-width: 0; flex: 1; }
+
+    .stat-label {
+      font-size: 0.7rem; color: var(--muted); text-transform: uppercase;
+      letter-spacing: 0.08em; font-family: 'JetBrains Mono', monospace;
+    }
+
+    .ca-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem; color: var(--cyan-bright);
+      word-break: break-all; margin-top: 3px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Terminal Preview Card */
+    .terminal-card {
+      background: #090e1a;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -20px rgba(6, 182, 212, 0.25);
+    }
+
+    .terminal-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      background: #10182b;
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted);
+    }
+
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots span { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .win-dots span:nth-child(1) { background: #ef4444; }
+    .win-dots span:nth-child(2) { background: #f59e0b; }
+    .win-dots span:nth-child(3) { background: #10b981; }
+
+    .terminal-body {
+      padding: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .t-prompt { color: var(--cyan-bright); }
+    .t-ok { color: var(--emerald); font-weight: 600; }
+    .t-warn { color: var(--amber); }
+    .t-dim { color: #64748b; }
+
+    /* Metrics Strip */
+    .metrics-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; margin-top: 32px;
+    }
+
+    .metric-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 15px 16px;
+    }
+
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace; font-size: 1.12rem;
+      font-weight: 700; color: var(--text); margin-top: 4px;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+
+    .section-head { margin-bottom: 24px; }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.76rem;
+      color: var(--amber); text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 6px; display: block;
+    }
+
+    h2 { font-size: clamp(1.5rem, 4vw, 2.15rem); font-weight: 700; letter-spacing: -0.02em; }
+    h3 { font-size: 1.08rem; font-weight: 700; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+    .card {
+      background: var(--surface); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+
+    .card-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(6, 182, 212, 0.12); border: 1px solid var(--border-strong);
+      color: var(--cyan-bright); font-family: 'JetBrains Mono', monospace;
+      font-weight: 700; font-size: 0.9rem; margin-bottom: 12px;
+    }
+
+    /* FAQ Accordion */
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px; margin-bottom: 12px;
+    }
+    summary {
+      cursor: pointer; font-weight: 600; font-size: 0.98rem; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      min-height: 28px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-family: 'JetBrains Mono', monospace; color: var(--cyan-bright); font-size: 1.2rem; flex-shrink: 0; }
+    details[open] summary::after { content: "−"; }
+    details p { color: var(--muted); margin-top: 10px; font-size: 0.94rem; }
+
+    /* Risk Box */
+    .risk-box {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: var(--amber-soft);
+    }
+    .risk-box strong { color: #fbbf24; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 28px 0 44px;
+      color: var(--muted); font-size: 0.88rem;
+    }
+    footer a { padding: 6px 0; display: inline-block; }
+    footer a:hover { color: var(--cyan-bright); }
+
+    /* Responsive Breakpoints for iOS / Android Phones & Tablets */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .nav { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 0; }
+      .nav-links { width: 100%; justify-content: space-between; gap: 12px; font-size: 0.88rem; }
+
+      .hero { padding: 32px 0 36px; }
+      .ca-box { flex-direction: column; align-items: stretch; padding: 14px; }
+      .ca-box .btn { width: 100%; }
+
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .actions .btn-primary { grid-column: 1 / -1; }
+      .actions .btn { width: 100%; }
+
+      .metrics-strip { grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 24px; }
+      .metric-item { padding: 13px 14px; }
+      .metric-val { font-size: 1rem; }
+
+      section { padding: 38px 0; }
+      .card { padding: 18px; }
+      .terminal-body { font-size: 0.76rem; padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top"><span class="pulse-dot"></span> UPTIME99 ($UPTIME)</a>
+      <nav class="nav-links">
+        <a href="#lore">Lore</a>
+        <a href="#safety">Safety</a>
+        <a href="#join">How to Join</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero" style="border-top: none;">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">● SYSTEM ONLINE • SOLANA SPL</div>
+          <h1>Keep calm.<br><span class="gradient-text">Check ping.</span></h1>
+          <p class="lead">
+            UPTIME99 ($UPTIME) is a transparent Solana community memecoin inspired by stubborn servers that stay online while the rest of the market panics.
+          </p>
+
+          <div class="ca-box">
+            <div class="ca-info">
+              <div class="stat-label">Official Mint Address (CA)</div>
+              <div id="caValue" class="ca-code">REPLACE_WITH_YOUR_MINT_ADDRESS</div>
+            </div>
+            <button id="copyCaBtn" class="btn btn-primary" type="button">Copy CA</button>
+          </div>
+
+          <div class="actions">
+            <a class="btn btn-primary" href="#join">Get Started</a>
+            <a class="btn" id="solscanLink" href="https://solscan.io" target="_blank" rel="noopener noreferrer">Solscan</a>
+            <a class="btn" id="jupLink" href="https://jup.ag" target="_blank" rel="noopener noreferrer">Jupiter</a>
+          </div>
+        </div>
+
+        <div class="terminal-card">
+          <div class="terminal-bar">
+            <div class="win-dots"><span></span><span></span><span></span></div>
+            <span>uptimekeeper@solana:~</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-prompt">$</span> ping uptime99.sol -c 4</div>
+            <div class="t-dim">PING uptime99.sol (mainnet-beta): 56 data bytes</div>
+            <div>64 bytes: seq=1 ttl=64 <span class="t-ok">status=ONLINE</span></div>
+            <div>64 bytes: seq=2 ttl=64 <span class="t-ok">tax=0%/0%</span></div>
+            <div>64 bytes: seq=3 ttl=64 <span class="t-ok">honeypot=FALSE</span></div>
+            <div>64 bytes: seq=4 ttl=64 <span class="t-warn">hype_promises=0</span></div>
+            <br />
+            <div><span class="t-prompt">$</span> cat /etc/manifesto</div>
+            <div>No fake promises. No surprise dumps.</div>
+            <div>Just memes, transparency &amp; cool heads.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="metrics-strip">
+        <div class="metric-item">
+          <div class="stat-label">Network</div>
+          <div class="metric-val">Solana SPL</div>
+        </div>
+        <div class="metric-item">
+          <div class="stat-label">Contract Tax</div>
+          <div class="metric-val" style="color: var(--emerald);">0% / 0%</div>
+        </div>
+        <div class="metric-item">
+          <div class="stat-label">Honeypot</div>
+          <div class="metric-val" style="color: var(--cyan-bright);">None</div>
+        </div>
+        <div class="metric-item">
+          <div class="stat-label">Vibe Status</div>
+          <div class="metric-val" style="color: var(--amber);">99.9% Chill</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lore">
+      <div class="section-head">
+        <span class="section-tag">// 01. STORY &amp; ETHOS</span>
+        <h2>Why $UPTIME Exists</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Act I: The Rack</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            In a quiet server corner sits a small machine with one blinking LED. No 100-page whitepaper—just an uptime counter and cold coffee.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Act II: The Noise</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            Traffic spikes, red candles, and loud slogans crash overhyped launches. Uptimekeepers verify facts instead of chasing panic.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Act III: The Culture</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            Built for people who appreciate clean humor, verifiable contract addresses, and honest expectations around memecoin risk.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="safety">
+      <div class="section-head">
+        <span class="section-tag">// 02. TRANSPARENCY</span>
+        <h2>Security &amp; Fairness Rules</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">0%</div>
+          <h3>Zero Hidden Taxes</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            Standard Solana SPL behavior with 0% buy/sell contract fees and free two-way trading without transfer locks.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">CA</div>
+          <h3>Single Source of Truth</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            Only trust the Mint Address published at the top of this page or verified directly on Solscan.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">DM</div>
+          <h3>Zero Unsolicited DMs</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            Admins will never message you first asking for seed phrases, private keys, or wallet approvals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="join">
+      <div class="section-head">
+        <span class="section-tag">// 03. QUICK START</span>
+        <h2>How to Join in 3 Steps</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">1</div>
+          <h3>Prepare Wallet</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            Install Phantom or Solflare on iOS, Android, or desktop and fund it with SOL to cover your swap and network fees.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">2</div>
+          <h3>Verify &amp; Copy CA</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            Tap Copy CA at the top of this site and double-check the contract address before swapping.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">3</div>
+          <h3>Swap on Solana</h3>
+          <p style="color: var(--muted); margin-top: 8px;">
+            Paste the CA into Jupiter or the official launch platform, review slippage, and confirm.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <span class="section-tag">// 04. QUESTIONS</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <details>
+        <summary>Is $UPTIME an investment or financial product?</summary>
+        <p>No. $UPTIME is an entertainment and community memecoin on Solana. It has no intrinsic financial value and carries no promise of profit.</p>
+      </details>
+      <details>
+        <summary>How do I avoid fake tokens and impersonators?</summary>
+        <p>Always copy the contract address directly from this page or verify it via Solscan. Never click links sent via unsolicited direct messages.</p>
+      </details>
+      <details>
+        <summary>Does $UPTIME work on mobile wallets?</summary>
+        <p>Yes. You can open this page inside the Phantom or Solflare mobile browser on iOS and Android, copy the CA with one tap, and swap on Jupiter.</p>
+      </details>
+    </section>
+
+    <section style="border-top: none; padding-top: 12px;">
+      <div class="card risk-box">
+        <strong>Risk Disclosure</strong>
+        <p style="color: var(--muted); margin-top: 6px;">
+          Memecoins on Solana experience extreme price volatility and liquidity shifts, and you may lose 100% of the funds you put in. Always do your own research and participate strictly at your own risk.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <strong style="font-family: 'JetBrains Mono', monospace; color: var(--text);">UPTIME99 ($UPTIME)</strong>
+        <div style="display: flex; gap: 18px;">
+          <a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <a id="footerSolscan" href="https://solscan.io" target="_blank" rel="noopener noreferrer">Solscan</a>
+        </div>
+      </div>
+      <p>Static, zero-tracker community page. Always verify the official contract address.</p>
+    </div>
+  </footer>
+
+  <script>
+    const CA = "REPLACE_WITH_YOUR_MINT_ADDRESS";
+    document.getElementById("caValue").textContent = CA;
+    if (CA !== "REPLACE_WITH_YOUR_MINT_ADDRESS") {
+      document.getElementById("solscanLink").href = `https://solscan.io/token/${CA}`;
+      document.getElementById("footerSolscan").href = `https://solscan.io/token/${CA}`;
+      document.getElementById("jupLink").href = `https://jup.ag/swap/SOL-${CA}`;
+    }
+
+    document.getElementById("copyCaBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CA);
+        const btn = document.getElementById("copyCaBtn");
+        const prev = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      } catch {
+        alert(CA);
+      }
+    });
+  </script>
+</body>
+</html>
